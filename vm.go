@@ -2553,6 +2553,10 @@ func hugePagesFromSDKVM(vm *ovirtsdk.Vm) (*VMHugePages, error) {
 			break
 		}
 	}
+	// If the hugepages text is empty or not found customProperty, return nil.
+	if hugePagesText == "" {
+		return nil, nil
+	}
 	hugepagesUint, err := strconv.ParseUint(hugePagesText, 10, 64)
 	if err != nil {
 		return nil, wrap(err, EBug, "Failed to parse 'hugepages' custom property into a number: %s", hugePagesText)
